@@ -1,0 +1,8 @@
+{
+  "revisions": [
+    {"capture":"fen-17","revision":2,"queue":"followup","exposure_ms":1200},
+    {"capture":"arch-05","revision":1,"queue":"survey","exposure_ms":2500},
+    {"capture":"fen-17","revision":1,"queue":"survey","exposure_ms":1200},
+    {"capture":"reed-22","revision":1,"queue":"survey","exposure_ms":800}
+  ]
+}

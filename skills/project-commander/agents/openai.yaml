@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Commander"
+  short_description: "Prepare handoffs and verify project deliveries"
+  default_prompt: "Use $project-commander to review this delivery against the agreed criteria."
+policy:
+  allow_implicit_invocation: false

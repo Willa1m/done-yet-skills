@@ -1,0 +1,7 @@
+{
+  "revisions": [
+    {"capture":"halo-09","revision":3,"queue":"survey","exposure_ms":1900},
+    {"capture":"halo-09","revision":1,"queue":"followup","exposure_ms":1900},
+    {"capture":"halo-09","revision":2,"queue":"followup","exposure_ms":2100}
+  ]
+}

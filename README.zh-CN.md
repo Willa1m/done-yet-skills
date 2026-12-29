@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+AI 交付反复出现“报告全过，成果还得返工”时，用 `project-commander` 核验交付实物，再用 `workflow-distiller` 把验收通过的修正整理成可复用的 Codex Skill。
+
 **“3 张卡片全部就绪。”这批能收吗？**
 
 一家虚构天文台的三张观测卡都标记为 `ready`。打开交付文件一核对，其中两张会把下游工作带偏。
@@ -12,18 +14,18 @@
 | `fen-17` 第 2 版 → `followup` | 沿用第 1 版的 `survey` | 退回 |
 | `reed-22` → 800 毫秒 | 8 毫秒 | 退回 |
 
-**实际通过 1/3，整批退回。** 这次修正可以沿用到下一批夜间观测。每次采集取修订号最大的记录，即使那条记录排在清单前面。
+**实际通过 1/3，整批退回。** 每次采集按最大修订号取记录，无论它在清单中排在哪里，都能修正队列沿用旧值的问题。曝光时长还要单独核对数值和单位。
 
 ## 一分钟试用
 
-在仓库根目录用 PowerShell 7 运行。验收器仅读取指定文件，无需账户、设备或第三方依赖。
+建议使用 PowerShell 7.4 或更高版本。在同时包含 `examples/` 和 `skills/` 的目录运行以下命令，从 ZIP 解压或从仓库取得的文件都可以。验收器仅读取指定文件，无需账户、设备或第三方依赖。
 
 ```powershell
 pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest ./examples/observatory/manifest.json -Cards ./examples/observatory/fail
 pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest ./examples/observatory/manifest.json -Cards ./examples/observatory/pass
 ```
 
-第一条应输出 `FAIL: 1/3 captures meet the contract.`，退出码为 `1`，并列出两处字段差异。第二条应输出 `PASS: 3/3 captures meet the contract.`，退出码为 `0`。清单无效或卡片目录不可用时，退出码为 `2`。
+第一条命令用的是故意做错的样例，应列出两处字段差异，输出 `FAIL: 1/3 captures meet the contract.` 并以退出码 `1` 结束。第二条应输出 `PASS: 3/3 captures meet the contract.`，退出码为 `0`。清单无效或卡片目录不可用时，退出码为 `2`。
 
 将 `-Manifest` 和 `-Cards` 替换为另一批数据的路径，即可按同一格式验收。[输入约定和修正记录](examples/observatory/OBSERVATION-CARDS.md) 列出了 JSON 字段及验收要求。运行 `pwsh -NoProfile -File ./examples/observatory/Test-Regression.ps1` 可执行随附回归测试。
 
@@ -36,7 +38,9 @@ pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest
 
 ### 安装到单个项目
 
-从这份仓库中挑选需要的 Skill，将完整目录复制到目标项目的 `.agents/skills/` 下，包括其中的 `agents/openai.yaml`。可以按需创建父目录。如果目标已有同名目录，先查看现有内容，再决定是否更新。
+下载并解压 [v0.1.0 发布 ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.0/done-yet-skills-v0.1.0.zip)。在解压后包含 `skills/` 的目录中，选择 `skills/project-commander/`、`skills/workflow-distiller/`，也可以两个都选。
+
+将选中的完整目录复制到目标项目的 `.agents/skills/` 下，包括其中的 `agents/openai.yaml`。可以按需创建父目录。目标项目已有同名 Skill 时跳过该项，避免覆盖。
 
 ```text
 <项目>/.agents/skills/project-commander/SKILL.md
@@ -47,7 +51,7 @@ pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest
 
 ### 用天文台示例试用两个 Skill
 
-将 Skill 安装到本仓库后，以本仓库为项目打开 Codex，即可原样使用下面的请求。
+将 Skill 安装到包含示例的目录后，在 Codex 中打开该目录作为项目，即可原样使用下面的请求。
 
 > $project-commander 按 `examples/observatory/OBSERVATION-CARDS.md` 和同目录的 `manifest.json` 验收 `examples/observatory/fail/`。用随附验收器检查落盘文件，给我验收结论，以及一段能转发给开发的复现说明。保留样例原件。
 

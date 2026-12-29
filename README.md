@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+When AI-built work repeatedly comes back marked “passed” but still needs rework, use `project-commander` to check what was delivered and `workflow-distiller` to turn accepted fixes into a reusable Codex skill.
+
 **“3/3 cards ready.” Would you accept the batch?**
 
 At a fictional observatory, three saved observation cards say `ready`. Open two of them and the delivery falls apart.
@@ -12,18 +14,18 @@ At a fictional observatory, three saved observation cards say `ready`. Open two 
 | `fen-17` revision 2 → `followup` | `survey` from revision 1 | Return |
 | `reed-22` → 800 ms | 8 ms | Return |
 
-**Actual acceptance: 1/3. Return the batch.** The next nightly run can reuse the correction: take the highest revision per capture, even when it appears earlier in the manifest.
+**Actual acceptance: 1/3. Return the batch.** Taking the highest revision per capture, regardless of row order, fixes the stale queue. Exposure still needs its own check of both the number and the unit.
 
 ## Try it in one minute
 
-From the repository root, use PowerShell 7. The checker only reads the supplied files and needs no account, hardware, or third-party package.
+PowerShell 7.4 or later is recommended. Run the commands from the folder containing `examples/` and `skills/`, whether you downloaded the ZIP or have a checkout. The checker only reads the supplied files and needs no account, hardware, or third-party package.
 
 ```powershell
 pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest ./examples/observatory/manifest.json -Cards ./examples/observatory/fail
 pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest ./examples/observatory/manifest.json -Cards ./examples/observatory/pass
 ```
 
-Expect `FAIL: 1/3 captures meet the contract.` (exit `1`) and then `PASS: 3/3 captures meet the contract.` (exit `0`). The failure output identifies both mismatched fields. An invalid input manifest or unavailable cards directory gives exit `2`.
+The first command checks a deliberately flawed batch. Expect two field mismatches, `FAIL: 1/3 captures meet the contract.`, and exit code `1`. The second command should give `PASS: 3/3 captures meet the contract.` and exit code `0`. An invalid input manifest or unavailable cards directory gives exit code `2`.
 
 Swap in your own paths for `-Manifest` and `-Cards` to check another batch in the same format. The [input contract and correction record](examples/observatory/OBSERVATION-CARDS.md) define the JSON fields and invariants. Run the bundled regression tests with `pwsh -NoProfile -File ./examples/observatory/Test-Regression.ps1`.
 
@@ -36,7 +38,9 @@ Swap in your own paths for `-Manifest` and `-Cards` to check another batch in th
 
 ### Install in one project
 
-From this checkout, copy only the skill directories you want into the target project's `.agents/skills/` directory. Create the parent directory if needed. If the target already has a directory with the same name, stop and review it before making any changes. Copy each directory whole, including `agents/openai.yaml`.
+Download and extract the [v0.1.0 release ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.0/done-yet-skills-v0.1.0.zip). In the extracted folder containing `skills/`, choose `skills/project-commander/`, `skills/workflow-distiller/`, or both.
+
+Copy each chosen directory, including `agents/openai.yaml`, into the target project's `.agents/skills/`. Create that parent directory if needed. Skip any skill whose target directory already exists to avoid overwriting it.
 
 ```text
 <project>/.agents/skills/project-commander/SKILL.md
@@ -47,7 +51,7 @@ Open a Codex session in that project and invoke the skill explicitly by name. Ea
 
 ### Try both on the observatory example
 
-To use these prompts as written, install the skills into this checkout and open it as the project.
+To use these prompts as written, install the skills into the folder containing the examples and open that folder as your Codex project.
 
 > $project-commander Review the cards in `examples/observatory/fail/` against `examples/observatory/OBSERVATION-CARDS.md` and `manifest.json` in that example directory. Use the bundled verifier on the saved files. Return a decision and a reproduction I can forward. Preserve the sample files.
 

@@ -36,9 +36,15 @@ pwsh -NoProfile -File ./examples/observatory/Test-ObservationCards.ps1 -Manifest
 | [project-commander](skills/project-commander/SKILL.md) | 要给开发派任务，或者要根据交付实物决定是否接收 | 可转发的任务书，或带证据的验收结论和最小返工复现 |
 | [workflow-distiller](skills/workflow-distiller/SKILL.md) | 想用一句短指令复用已经验收的修正 | 候选 Skill，包含参数来源、输出约定和验证记录 |
 
+### 连续两轮验收失败后怎么办
+
+假设两个交付版本都把观测卡送错了队列。项目指挥官会先回看原始需求。即使修订顺序打乱，卡片也要采用修订号最高的记录。把两条修订的顺序对调，看看队列会不会跟着变。这个小实验能帮你判断，应该先查版本选择逻辑，还是先查队列映射。
+
+同一版本有两项检查失败，只算一轮。连续两轮独立验收失败时，只暂停该目标的下一次返工。
+
 ### 安装到单个项目
 
-下载并解压 [v0.1.0 发布 ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.0/done-yet-skills-v0.1.0.zip)。在解压后包含 `skills/` 的目录中，选择 `skills/project-commander/`、`skills/workflow-distiller/`，也可以两个都选。
+下载并解压 [v0.1.1 发布 ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.1/done-yet-skills-v0.1.1.zip)。在解压后包含 `skills/` 的目录中，选择 `skills/project-commander/`、`skills/workflow-distiller/`，也可以两个都选。
 
 将选中的完整目录复制到目标项目的 `.agents/skills/` 下，包括其中的 `agents/openai.yaml`。可以按需创建父目录。目标项目已有同名 Skill 时跳过该项，避免覆盖。
 

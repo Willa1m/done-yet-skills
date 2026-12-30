@@ -36,9 +36,15 @@ Swap in your own paths for `-Manifest` and `-Cards` to check another batch in th
 | [project-commander](skills/project-commander/SKILL.md) | You need a forwardable brief or an acceptance decision backed by the delivered artifacts | A scoped brief, or a decision with evidence and a minimal reproduction for rework |
 | [workflow-distiller](skills/workflow-distiller/SKILL.md) | You want a short request to carry forward an accepted correction | A candidate skill with parameter sources, an output contract, and a record of what was verified |
 
+### When the second delivery fails
+
+Suppose two successive deliveries send a capture to the wrong review queue. Before asking for another fix, Project Commander revisits the original requirement. The card must follow the highest revision, even when updates arrive out of order. Reverse the order of two revisions and check whether the queue changes. That comparison helps distinguish a selection bug from a problem with the queue mapping.
+
+Two failed checks on one delivery count as one review. The pause applies only to the goal that failed twice.
+
 ### Install in one project
 
-Download and extract the [v0.1.0 release ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.0/done-yet-skills-v0.1.0.zip). In the extracted folder containing `skills/`, choose `skills/project-commander/`, `skills/workflow-distiller/`, or both.
+Download and extract the [v0.1.1 release ZIP](https://github.com/Willa1m/done-yet-skills/releases/download/v0.1.1/done-yet-skills-v0.1.1.zip). In the extracted folder containing `skills/`, choose `skills/project-commander/`, `skills/workflow-distiller/`, or both.
 
 Copy each chosen directory, including `agents/openai.yaml`, into the target project's `.agents/skills/`. Create that parent directory if needed. Skip any skill whose target directory already exists to avoid overwriting it.
 
